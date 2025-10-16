@@ -1,4 +1,5 @@
 package db;
+
 import java.sql.Connection;
 import java.sql.DriverManager;
 import java.sql.SQLException;
@@ -10,16 +11,27 @@ public class Db {
 
     private static Connection conn;
 
-    public static Connection getConexao(){
-        try{
-            if(conn == null){
-                conn = DriverManager.getConnection(utl, user, password);
-                return conn;
-            }else{
-                return conn; 
+    public static Connection getConexao() {
+        try {
+            if (conn == null || conn.isClosed()) {
+                conn = DriverManager.getConnection(url, user, password);
+                System.out.println("✅ Conectado ao banco de dados!");
             }
-        } catch (SQLException e){
+        } catch (SQLException e) {
+            System.out.println("❌ Erro ao conectar ao banco de dados!");
             e.printStackTrace();
+        }
+        return conn;
+    }
+
+    public static void closeConnection() {
+        if (conn != null) {
+            try {
+                conn.close();
+                System.out.println("🔒 Conexão encerrada com sucesso!");
+            } catch (SQLException e) {
+                e.printStackTrace();
+            }
         }
     }
 }
